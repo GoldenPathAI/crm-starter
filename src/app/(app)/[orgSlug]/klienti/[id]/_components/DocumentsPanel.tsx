@@ -130,8 +130,12 @@ export function DocumentsPanel({ clientId, documents, docKindView }: DocumentsPa
                       <TD className="pl-5">
                         <SoftBadge style={badgeFor(docKindView, doc.kind)} />
                       </TD>
-                      <TD className="text-[13px] font-medium text-foreground">{doc.title}</TD>
-                      <TD className="tabular-nums text-[13px] text-muted">
+                      <TD className="text-[13px] font-medium text-foreground">
+                        <span title={doc.title} className="line-clamp-2 min-w-[160px] max-w-[440px] [overflow-wrap:anywhere]">
+                          {doc.title}
+                        </span>
+                      </TD>
+                      <TD className="whitespace-nowrap tabular-nums text-[13px] text-muted">
                         {formatCzkOrDash(doc.amountCzk)}
                       </TD>
                       <TD className="pr-5">

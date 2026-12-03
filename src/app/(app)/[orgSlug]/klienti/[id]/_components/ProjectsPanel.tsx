@@ -39,10 +39,10 @@ export function ProjectsPanel({ orgSlug, projects, tickets, statusView }: Projec
           <Link
             key={project.id}
             href={orgHref(orgSlug, `/projekty/${project.id}`)}
-            className="group flex flex-col gap-3 rounded-2xl border border-hairline bg-surface p-5 shadow-soft transition-colors hover:border-border-strong"
+            className="group flex min-w-0 flex-col gap-3 rounded-2xl border border-hairline bg-surface p-5 shadow-soft transition-colors hover:border-border-strong"
           >
             <div className="flex items-start justify-between gap-3">
-              <span className="text-[15px] font-semibold text-foreground transition-colors group-hover:text-primary">
+              <span className="min-w-0 text-[15px] font-semibold text-foreground transition-colors group-hover:text-primary">
                 {project.name}
               </span>
               <SoftBadge style={badgeFor(statusView, project.status)} />

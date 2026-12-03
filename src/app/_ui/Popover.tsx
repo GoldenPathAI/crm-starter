@@ -20,8 +20,9 @@ export const PopoverContent = forwardRef<
         ref={ref}
         align={align}
         sideOffset={sideOffset}
+        collisionPadding={8}
         className={cn(
-          "z-50 rounded-xl border border-hairline bg-surface p-1.5 text-foreground shadow-lifted outline-none",
+          "z-50 max-h-[var(--radix-popover-content-available-height)] max-w-[calc(100vw-1rem)] overflow-y-auto overscroll-contain rounded-xl border border-hairline bg-surface p-1.5 text-foreground shadow-lifted outline-none",
           className,
         )}
         asChild

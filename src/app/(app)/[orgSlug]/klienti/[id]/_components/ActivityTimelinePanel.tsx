@@ -127,7 +127,7 @@ function TimelineRow({
         <ActivityIcon type={item.type} view={view} className="relative z-10" />
         <div className="flex min-w-0 flex-1 flex-col gap-0.5 pt-0.5">
           <div className="flex items-baseline justify-between gap-3">
-            <span className="truncate text-sm font-medium text-foreground">{item.title}</span>
+            <span className="min-w-0 truncate text-sm font-medium text-foreground">{item.title}</span>
             <span className="shrink-0 text-xs tabular-nums text-muted-soft">
               {relativeDate(item.occurredAt)}
             </span>

@@ -59,11 +59,12 @@ const SEARCH_DEBOUNCE_MS = 250
 const GROUP_ROW_CAP = 50
 const headPadding = "px-3 py-2.5"
 const cellPadding = "px-3 py-2.5"
-const stickyFirstCol = "sticky left-0 z-[1]"
-const stickyScrolledShadow = "shadow-[6px_0_8px_-6px_rgba(0,0,0,0.15)]"
+// Pinned only from sm up: on a phone the first column would cover the whole table.
+const stickyFirstCol = "z-[1] sm:sticky sm:left-0"
+const stickyScrolledShadow = "sm:shadow-[6px_0_8px_-6px_rgba(0,0,0,0.15)]"
 // Vertical scroll container: dvh-capped so header cells can stick, with a floor
 // so short viewports never squeeze the table into a tiny scroll box.
-const tableScrollArea = "max-h-[max(24rem,calc(100dvh-240px))] overflow-auto"
+const tableScrollArea = "relative max-h-[max(24rem,calc(100dvh-240px))] overflow-auto"
 const stickyHead = "sticky top-0 z-[2] border-b border-hairline bg-surface"
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
@@ -637,14 +638,15 @@ export function Browser<R>({
           onClick={() => toggleGroupCollapse(collapseKey)}
           aria-expanded={!collapsed}
           className={cn(
-            "flex w-full cursor-pointer items-center gap-2 rounded-md text-left",
+            "sticky flex w-fit max-w-[min(100%,calc(100vw-7rem))] cursor-pointer items-center gap-2 rounded-md text-left",
+            depth === 0 ? "left-4" : "left-10",
             focusRing,
           )}
         >
           {collapsed ? (
-            <ChevronRight className="size-4 text-muted-soft" />
+            <ChevronRight className="size-4 shrink-0 text-muted-soft" />
           ) : (
-            <ChevronDown className="size-4 text-muted-soft" />
+            <ChevronDown className="size-4 shrink-0 text-muted-soft" />
           )}
           {bucket.dotClassName !== undefined ? (
             <span
@@ -654,7 +656,7 @@ export function Browser<R>({
           ) : null}
           <span
             className={cn(
-              "text-[13px] text-foreground",
+              "min-w-0 truncate text-[13px] text-foreground",
               depth === 0 ? "font-semibold" : "font-medium",
             )}
           >
@@ -754,7 +756,7 @@ export function Browser<R>({
           )}
         </div>
         {savedViewsScope !== null || group !== undefined ? (
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex min-w-0 max-w-full flex-wrap items-center justify-end gap-2">
             {savedViewsScope !== null ? (
               <SavedViewsMenu
                 orgSlug={savedViewsScope.orgSlug}
@@ -868,7 +870,7 @@ export function Browser<R>({
                         className={cn(
                           headPadding,
                           stickyHead,
-                          "w-10 pl-5 left-0 z-[3]",
+                          "w-10 pl-5 z-[3] sm:left-0",
                           scrolledX && stickyScrolledShadow,
                         )}
                       >
@@ -907,7 +909,7 @@ export function Browser<R>({
                             columnIndex === 0 &&
                               !selectable &&
                               cn(
-                                "pl-5 left-0 z-[3]",
+                                "pl-5 z-[3] sm:left-0",
                                 scrolledX && stickyScrolledShadow,
                               ),
                             columnIndex === columns.length - 1 && "pr-5",
@@ -929,8 +931,8 @@ export function Browser<R>({
               </Table>
             </div>
 
-            <div className="flex items-center justify-between gap-4 border-t border-hairline px-5 py-2.5">
-              <span className="text-[13px] tabular-nums text-muted">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-hairline px-5 py-2.5">
+              <span className="whitespace-nowrap text-[13px] tabular-nums text-muted">
                 {buckets !== null
                   ? `Celkem ${total} ve ${buckets.length} skupinách`
                   : `${(page - 1) * pageSize + 1}-${Math.min(page * pageSize, total)} z ${total}`}
@@ -953,19 +955,19 @@ export function Browser<R>({
 
       {selection !== undefined && selection.selected.size > 0 ? (
         <div className="pointer-events-none fixed inset-x-0 bottom-6 z-40 flex justify-center px-4">
-          <div className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-hairline bg-surface px-4 py-2.5 shadow-soft">
+          <div className="pointer-events-auto flex max-w-full items-center gap-3 overflow-x-auto rounded-2xl border border-hairline bg-surface px-4 py-2.5 shadow-soft">
             <span className="whitespace-nowrap text-[13px] font-medium tabular-nums text-foreground">
               {selection.selected.size} vybráno
             </span>
-            <span aria-hidden className="h-5 w-px bg-border" />
-            <div className="flex items-center gap-1.5">{selection.actions}</div>
-            <span aria-hidden className="h-5 w-px bg-border" />
+            <span aria-hidden className="h-5 w-px shrink-0 bg-border" />
+            <div className="flex shrink-0 items-center gap-1.5">{selection.actions}</div>
+            <span aria-hidden className="h-5 w-px shrink-0 bg-border" />
             <button
               type="button"
               onClick={() => selection.onChange(new Set())}
               aria-label="Zrušit výběr"
               className={cn(
-                "flex size-7 cursor-pointer items-center justify-center rounded-full text-muted-soft transition-colors hover:bg-surface-3/60 hover:text-foreground",
+                "flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-soft transition-colors hover:bg-surface-3/60 hover:text-foreground",
                 focusRing,
               )}
             >
@@ -1298,16 +1300,16 @@ function GroupMenu({ options, levels, maxLevels, onChange }: GroupMenuProps) {
         <button
           type="button"
           className={cn(
-            "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-[13px] font-medium transition-colors duration-150",
+            "inline-flex h-8 min-w-0 max-w-full cursor-pointer items-center gap-1.5 rounded-full border px-3 text-[13px] font-medium transition-colors duration-150",
             focusRing,
             primary !== undefined
               ? "border-primary/30 bg-primary-soft text-primary"
               : "border-border bg-surface text-muted hover:border-border-strong hover:text-foreground",
           )}
         >
-          <Layers className="size-3.5" />
-          {buttonLabel}
-          <ChevronDown className="size-3.5" />
+          <Layers className="size-3.5 shrink-0" />
+          <span className="min-w-0 truncate">{buttonLabel}</span>
+          <ChevronDown className="size-3.5 shrink-0" />
         </button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-auto p-0">

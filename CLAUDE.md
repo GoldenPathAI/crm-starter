@@ -147,6 +147,13 @@ NEVER hardcode a color. There is a token for it. Everything clickable gets
 `cursor-pointer` (Tailwind v4 preflight drops the button default in some cases, so it is
 set explicitly on rows, headers, chips and popover items).
 
+Nothing may overflow its container, whatever the data (a 60 character word, a long URL,
+an eleven digit amount). Grid tracks that hold data are `minmax(0,1fr)`, never a bare
+`1fr` or an implicit `auto` column. A flex child holding text carries `min-w-0` plus either
+`truncate` (with `title`) or wrapping; `globals.css` breaks unbroken strings as the last
+resort. Table cells cap their text with `max-w-[...] truncate`. Dialogs and popovers come
+from `_ui`, which already limits them to the viewport.
+
 ## Internal REST API and its auth
 
 Token-authenticated machine API under `src/app/api/internal/crm/[orgSlug]/*`. Every

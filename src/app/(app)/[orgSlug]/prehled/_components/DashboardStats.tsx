@@ -106,7 +106,7 @@ export function DashboardStats({
 
   return (
     <motion.div
-      className="grid grid-cols-2 gap-4 lg:grid-cols-3"
+      className="grid grid-cols-1 gap-4 sm:grid-cols-3"
       initial="hidden"
       animate="visible"
       variants={{

@@ -70,7 +70,7 @@ export function OverviewPanel({
 
   return (
     <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-      <div className="flex flex-col gap-5">
+      <div className="flex min-w-0 flex-col gap-5">
         <Card>
           <CardHeader>
             <CardTitle>Informace</CardTitle>
@@ -88,10 +88,12 @@ export function OverviewPanel({
                     href={`https://${client.website.replace(/^https?:\/\//, "")}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-primary transition-colors hover:text-primary-hover"
+                    className="flex min-w-0 items-center gap-1 text-primary transition-colors hover:text-primary-hover"
                   >
-                    {client.website.replace(/^https?:\/\//, "")}
-                    <ArrowUpRight className="size-3.5" />
+                    <span title={client.website} className="min-w-0 truncate">
+                      {client.website.replace(/^https?:\/\//, "")}
+                    </span>
+                    <ArrowUpRight className="size-3.5 shrink-0" />
                   </a>
                 ) : (
                   "-"
@@ -155,11 +157,11 @@ export function OverviewPanel({
                 >
                   <ActivityIcon type={activity.type} view={activityTypeView} />
                   <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <span className="text-[13px] font-medium text-foreground">
+                    <span className="min-w-0 max-w-full text-[13px] font-medium text-foreground">
                       {activity.title}
                     </span>
                     {activity.body !== undefined ? (
-                      <span className="text-[13px] leading-relaxed text-muted">
+                      <span className="min-w-0 max-w-full text-[13px] leading-relaxed text-muted">
                         {activity.body}
                       </span>
                     ) : null}
@@ -177,7 +179,7 @@ export function OverviewPanel({
         </Card>
       </div>
 
-      <div className="flex flex-col gap-5">
+      <div className="flex min-w-0 flex-col gap-5">
         <Card>
           <CardHeader>
             <CardTitle>Otevřené dealy</CardTitle>
@@ -191,7 +193,7 @@ export function OverviewPanel({
                   className="flex flex-col gap-1.5 border-b border-hairline pb-4 last:border-0 last:pb-0"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <span className="text-[15px] font-medium text-foreground">{deal.title}</span>
+                    <span className="min-w-0 text-[15px] font-medium text-foreground">{deal.title}</span>
                     <span className="shrink-0 text-[15px] font-semibold tabular-nums text-foreground">
                       {formatCzk(deal.valueCzk)}
                     </span>
@@ -199,7 +201,7 @@ export function OverviewPanel({
                   <div className="flex flex-wrap items-center gap-2">
                     <SoftBadge style={badgeFor(dealStageView, deal.stage)} />
                     {deal.nextStep !== undefined ? (
-                      <span className="text-[13px] text-muted">{deal.nextStep}</span>
+                      <span className="min-w-0 max-w-full text-[13px] text-muted">{deal.nextStep}</span>
                     ) : null}
                   </div>
                 </div>
@@ -229,13 +231,13 @@ export function OverviewPanel({
                     className="group flex flex-col gap-2.5 border-b border-hairline pb-4 last:border-0 last:pb-0"
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <span className="text-[15px] font-medium text-foreground transition-colors group-hover:text-primary">
+                      <span className="min-w-0 text-[15px] font-medium text-foreground transition-colors group-hover:text-primary">
                         {project.name}
                       </span>
                       <SoftBadge style={badgeFor(projectStatusView, project.status)} />
                     </div>
                     {project.dueAt !== undefined ? (
-                      <span className="text-[13px] text-muted">
+                      <span className="min-w-0 max-w-full text-[13px] text-muted">
                         Termín {formatDate(project.dueAt)}
                       </span>
                     ) : null}
@@ -260,7 +262,7 @@ export function OverviewPanel({
                 <div key={activity.id} className="flex items-start gap-3">
                   <ActivityIcon type={activity.type} view={activityTypeView} />
                   <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span className="text-[13px] font-medium text-foreground">
+                    <span className="min-w-0 max-w-full text-[13px] font-medium text-foreground">
                       {activity.title}
                     </span>
                     <span className="text-xs text-muted-soft">
@@ -284,7 +286,7 @@ export function OverviewPanel({
 
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex min-w-0 flex-col gap-1.5">
       <dt className="text-[13px] text-muted-soft">{label}</dt>
       <dd className="text-[15px] text-foreground">{children}</dd>
     </div>

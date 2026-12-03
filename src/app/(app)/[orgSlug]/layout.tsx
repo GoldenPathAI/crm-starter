@@ -35,10 +35,10 @@ export default async function AppLayout({
           <TitleSync />
           <DeploymentGuard currentDeployId={config.deployId()} />
           <CommandPalette />
-          <div className="grid h-[100dvh] min-h-0 grid-cols-1 overflow-hidden lg:grid-cols-[250px_1fr]">
+          <div className="grid h-[100dvh] grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden lg:grid-cols-[250px_minmax(0,1fr)]">
             <Sidebar memberships={memberships} className="hidden lg:grid" />
 
-            <div className="flex min-h-0 min-w-0 flex-col overflow-x-clip overflow-y-auto">
+            <div className="relative flex min-h-0 min-w-0 flex-col overflow-x-clip overflow-y-auto">
               <div className="lg:hidden">
                 <TopBar memberships={memberships} />
               </div>

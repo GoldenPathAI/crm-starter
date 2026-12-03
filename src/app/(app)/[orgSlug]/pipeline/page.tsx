@@ -110,7 +110,7 @@ export default async function PipelinePage({
         title="Pipeline"
         description="Obchodní příležitosti podle fází"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <ViewToggle view={view} />
             <NewDealButton clientOptions={clientOptions} stageOptions={stageOptions} members={members} />
           </div>

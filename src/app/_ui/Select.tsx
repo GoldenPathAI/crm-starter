@@ -40,7 +40,9 @@ export const Select = ({
           className,
         )}
       >
-        <SelectPrimitive.Value placeholder={placeholder} />
+        <span className="min-w-0 truncate text-left">
+          <SelectPrimitive.Value placeholder={placeholder} />
+        </span>
         <SelectPrimitive.Icon asChild>
           <ChevronDown className="h-4 w-4 shrink-0 text-muted-soft transition-transform duration-150 group-data-[state=open]:rotate-180" />
         </SelectPrimitive.Icon>
@@ -49,7 +51,8 @@ export const Select = ({
         <SelectPrimitive.Content
           position="popper"
           sideOffset={6}
-          className="z-50 max-h-72 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-xl border border-hairline bg-surface shadow-lifted"
+          collisionPadding={8}
+          className="z-50 max-h-[min(18rem,var(--radix-select-content-available-height))] min-w-[var(--radix-select-trigger-width)] max-w-[min(24rem,calc(100vw-1rem))] overflow-hidden rounded-xl border border-hairline bg-surface shadow-lifted"
           asChild
         >
           <motion.div

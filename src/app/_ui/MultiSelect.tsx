@@ -48,7 +48,7 @@ export const MultiSelect = ({
           className,
         )}
       >
-        <span className="truncate text-left">
+        <span className="min-w-0 truncate text-left">
           {values.length === 0 ? placeholder : selectedLabels.join(", ")}
         </span>
         <ChevronDown className="h-4 w-4 shrink-0 text-muted-soft transition-transform duration-150 group-data-[state=open]:rotate-180" />
@@ -57,7 +57,8 @@ export const MultiSelect = ({
         <PopoverPrimitive.Content
           align="start"
           sideOffset={6}
-          className="z-50 max-h-72 w-[var(--radix-popover-trigger-width)] overflow-y-auto rounded-xl border border-hairline bg-surface p-1.5 shadow-lifted outline-none"
+          collisionPadding={8}
+          className="z-50 max-h-[min(18rem,var(--radix-popover-content-available-height))] w-[var(--radix-popover-trigger-width)] overflow-y-auto rounded-xl border border-hairline bg-surface p-1.5 shadow-lifted outline-none"
           asChild
         >
           <motion.div
@@ -78,7 +79,7 @@ export const MultiSelect = ({
                     checked={values.includes(option.value)}
                     onCheckedChange={() => toggle(option.value)}
                   />
-                  <span className="truncate">{option.label}</span>
+                  <span className="min-w-0 truncate">{option.label}</span>
                 </label>
               ))
             )}

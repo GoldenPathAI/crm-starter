@@ -84,9 +84,9 @@ export function ProjectsTable({
       header: "Projekt",
       sortField: "name",
       cell: (project) => (
-        <div className="flex flex-col gap-0.5">
-          <span className="text-[13px] font-semibold text-foreground">{project.name}</span>
-          <span className="w-fit text-xs text-muted">{project.clientName}</span>
+        <div className="flex max-w-[320px] flex-col gap-0.5">
+          <span title={project.name} className="truncate text-[13px] font-semibold text-foreground">{project.name}</span>
+          <span className="truncate text-xs text-muted">{project.clientName}</span>
         </div>
       ),
     },

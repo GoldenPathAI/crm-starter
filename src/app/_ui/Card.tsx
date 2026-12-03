@@ -4,7 +4,7 @@ import { cn } from "@/lib/cn"
 export function Card({ className, ...props }: ComponentProps<"div">) {
   return (
     <div
-      className={cn("rounded-2xl border border-hairline bg-surface shadow-soft", className)}
+      className={cn("min-w-0 rounded-2xl border border-hairline bg-surface shadow-soft", className)}
       {...props}
     />
   )
@@ -25,7 +25,7 @@ export function CardHeader({ className, ...props }: ComponentProps<"div">) {
 export function CardTitle({ className, ...props }: ComponentProps<"h3">) {
   return (
     <h3
-      className={cn("text-[17px] font-semibold tracking-tight text-foreground", className)}
+      className={cn("min-w-0 text-[17px] font-semibold tracking-tight text-foreground", className)}
       {...props}
     />
   )

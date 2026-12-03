@@ -214,8 +214,8 @@ export function TicketsTable({
       header: "Úkol",
       sortField: "title",
       cell: (ticket) => (
-        <div className="flex flex-col gap-0.5">
-          <span className="flex items-center gap-1.5">
+        <div className="flex min-w-[200px] max-w-[360px] flex-col gap-0.5">
+          <span className="flex min-w-0 items-center gap-1.5">
             <TitleQuickEdit ticket={ticket} orgSlug={orgSlug} />
             {ticket.recurrence !== undefined ? (
               <span title={RECURRENCE_TOOLTIPS[ticket.recurrence]}>
@@ -227,7 +227,7 @@ export function TicketsTable({
             <Link
               href={orgHref(orgSlug, `/projekty/${ticket.projectId}`)}
               onClick={(event) => event.stopPropagation()}
-              className="w-fit text-xs text-muted transition-colors hover:text-primary"
+              className="w-fit max-w-full truncate text-xs text-muted transition-colors hover:text-primary"
             >
               {ticket.projectName}
             </Link>
@@ -245,7 +245,8 @@ export function TicketsTable({
         <Link
           href={orgHref(orgSlug, `/klienti/${ticket.clientId}`)}
           onClick={(event) => event.stopPropagation()}
-          className="whitespace-nowrap text-[13px] text-muted transition-colors hover:text-primary"
+          title={ticket.clientName}
+          className="block max-w-[220px] truncate text-[13px] text-muted transition-colors hover:text-primary"
         >
           {ticket.clientName}
         </Link>
@@ -642,7 +643,7 @@ function TitleQuickEdit({ ticket, orgSlug }: { ticket: TicketListItem; orgSlug: 
     <button
       type="button"
       onClick={start}
-      className="-mx-1 cursor-text rounded-md px-1 py-0.5 text-left text-[13px] font-semibold text-foreground transition-colors hover:bg-surface-2"
+      className="-mx-1 min-w-0 cursor-text rounded-md px-1 py-0.5 text-left text-[13px] font-semibold text-foreground transition-colors hover:bg-surface-2"
     >
       {optimisticTitle}
     </button>
@@ -914,7 +915,7 @@ function DueQuickEdit({
             optimisticDue !== undefined ? `Změnit termín ${formatCzechDate(optimisticDue)}` : "Přidat termín"
           }
           className={cn(
-            "inline-flex cursor-pointer items-center gap-1 rounded-lg px-2 py-1 transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/20",
+            "inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1 transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/20",
             optimisticDue === undefined && "text-muted-soft hover:text-foreground",
           )}
         >

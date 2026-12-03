@@ -31,14 +31,18 @@ export function MobileNav({ memberships }: { memberships: ReadonlyArray<UserMemb
             initial={reduceMotion ? { opacity: 0 } : { x: "-100%" }}
             animate={reduceMotion ? { opacity: 1 } : { x: 0 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="flex h-full flex-col shadow-lifted"
+            className="flex h-full flex-col bg-bg shadow-lifted"
           >
             <DialogPrimitive.Title className="sr-only">Navigace</DialogPrimitive.Title>
-            <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex size-8 cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+            <DialogPrimitive.Close className="mr-3 mt-3 flex size-8 shrink-0 cursor-pointer self-end items-center justify-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
               <X className="size-4" />
               <span className="sr-only">Zavřít</span>
             </DialogPrimitive.Close>
-            <Sidebar memberships={memberships} onNavigate={() => setOpen(false)} />
+            <Sidebar
+              memberships={memberships}
+              onNavigate={() => setOpen(false)}
+              className="h-auto flex-1"
+            />
           </motion.div>
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>

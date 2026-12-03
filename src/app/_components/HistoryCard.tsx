@@ -38,12 +38,12 @@ export function HistoryEntryRows({ items }: { items: readonly HistoryItem[] }) {
     <>
       {items.map((item) => (
         <div key={item.id} className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          <span className={cn("text-[13px] font-medium", OPERATION_TONE[item.operation])}>
+          <span className={cn("min-w-0 max-w-full text-[13px] font-medium", OPERATION_TONE[item.operation])}>
             {item.entity} {item.verb}
           </span>
-          <span className="text-[13px] text-foreground">{item.name}</span>
+          <span className="min-w-0 max-w-full text-[13px] text-foreground">{item.name}</span>
           {item.changes.length > 0 ? (
-            <span className="text-xs text-muted-soft">{item.changes}</span>
+            <span className="min-w-0 max-w-full text-xs text-muted-soft">{item.changes}</span>
           ) : null}
           <span className="ml-auto shrink-0 text-xs text-muted-soft">{item.timeLabel}</span>
         </div>
@@ -67,7 +67,7 @@ export function HistoryCard({
         <CardTitle>Historie změn</CardTitle>
         <Link
           href={historyHref}
-          className="inline-flex items-center gap-1 text-[13px] text-primary transition-colors hover:text-primary-hover"
+          className="inline-flex shrink-0 items-center gap-1 text-[13px] text-primary transition-colors hover:text-primary-hover"
         >
           Celá historie
           <ArrowUpRight className="size-3.5" />

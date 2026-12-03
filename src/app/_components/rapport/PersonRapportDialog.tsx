@@ -244,7 +244,7 @@ export function PersonRapportDialog({
 
 function PropertyRow({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-[92px_1fr] items-center gap-2">
+    <div className="grid grid-cols-[92px_minmax(0,1fr)] items-center gap-2">
       <span className="text-[13px] text-muted-soft">{label}</span>
       <div className="min-w-0">{children}</div>
     </div>
@@ -272,7 +272,7 @@ function NameInput({ value, onCommit }: { value: string; onCommit: (value: strin
       placeholder="Jméno osoby"
       autoComplete="off"
       aria-label="Jméno osoby"
-      className="w-full bg-transparent font-display text-2xl font-semibold tracking-tight text-foreground outline-none placeholder:text-muted-soft"
+      className="w-full truncate bg-transparent font-display text-[22px] font-semibold tracking-tight text-foreground outline-none placeholder:text-muted-soft"
     />
   )
 }
@@ -325,7 +325,7 @@ function TextControl({
       }}
       placeholder={placeholder}
       autoComplete="off"
-      className="h-7 w-full rounded-lg bg-transparent px-2 text-[13px] text-foreground outline-none transition-colors placeholder:text-muted-soft hover:bg-surface-2 focus:bg-surface-2"
+      className="h-7 w-full truncate rounded-lg bg-transparent px-2 text-[13px] text-foreground outline-none transition-colors placeholder:text-muted-soft hover:bg-surface-2 focus:bg-surface-2"
     />
   )
 }

@@ -77,7 +77,7 @@ function Row({
         </div>
         <Link
           href={orgHref(orgSlug, `/klienti/${clientId}`)}
-          className="text-xs text-muted transition-colors hover:text-foreground"
+          className="block truncate text-xs text-muted transition-colors hover:text-foreground"
         >
           {clientName}
         </Link>

@@ -29,7 +29,7 @@ export const DialogContent = forwardRef<
       <DialogPrimitive.Content
         ref={ref}
         className={cn(
-          "fixed left-1/2 top-1/2 z-50 w-full max-w-lg -translate-x-1/2 -translate-y-1/2 focus:outline-none",
+          "fixed left-1/2 top-1/2 z-50 w-[calc(100%-1.5rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 focus:outline-none",
           className,
         )}
         {...props}
@@ -38,9 +38,11 @@ export const DialogContent = forwardRef<
           initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="relative flex max-h-[90vh] w-full flex-col gap-5 overflow-y-auto rounded-2xl bg-surface p-7 shadow-lifted"
+          className="relative flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-2xl bg-surface shadow-lifted"
         >
-          {children}
+          <div className="flex min-h-0 flex-col gap-5 overflow-y-auto overscroll-contain p-5 sm:p-7">
+            {children}
+          </div>
           <DialogPrimitive.Close className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-surface-2 text-muted transition-colors hover:bg-surface-3 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <X className="h-4 w-4" />
             <span className="sr-only">Zavřít</span>
@@ -52,7 +54,7 @@ export const DialogContent = forwardRef<
 })
 
 export const DialogHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-  <div className={cn("flex flex-col gap-1.5 pr-8", className)} {...props} />
+  <div className={cn("flex min-w-0 flex-col gap-1.5 pr-8", className)} {...props} />
 )
 
 export const DialogTitle = forwardRef<

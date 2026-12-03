@@ -47,7 +47,7 @@ export function Sidebar({
   return (
     <div
       className={cn(
-        "grid h-full grid-rows-[auto_1fr_auto] border-r border-hairline bg-bg",
+        "grid h-full min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto] border-r border-hairline bg-bg",
         className,
       )}
     >
@@ -79,7 +79,7 @@ export function Sidebar({
         </button>
       </div>
 
-      <nav className="min-h-0 overflow-y-auto">
+      <nav className="relative min-h-0 overflow-y-auto overscroll-contain">
         <div className="flex flex-col gap-0.5 px-4 py-2">
           {visibleNavItems.map((item) => {
             const Icon = item.icon
@@ -107,7 +107,7 @@ export function Sidebar({
                 >
                   <Icon className="size-3.5 text-white" strokeWidth={2.25} />
                 </span>
-                {item.label}
+                <span className="min-w-0 truncate">{item.label}</span>
               </Link>
             )
           })}
@@ -144,6 +144,7 @@ function OrgSwitcher({
         <PopoverTrigger asChild>
           <button
             type="button"
+            title={orgName}
             className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
             <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary text-[12px] font-semibold text-primary-foreground">
@@ -222,6 +223,7 @@ function UserMenu({
       <PopoverTrigger asChild>
         <button
           type="button"
+          title={email}
           className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
         >
           <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-surface-3 text-[12px] font-semibold text-muted">

@@ -693,7 +693,7 @@ function AddOptionRow({ kind, orgSlug }: { kind: EnumKind; orgSlug: string }) {
           Přidat
         </Button>
       </div>
-      <div className="flex items-center gap-2 pl-8">
+      <div className="flex flex-wrap items-center gap-2 pl-8">
         <span className="text-[11px] text-muted-soft">Hodnota</span>
         <input
           value={effectiveValue}
@@ -704,7 +704,7 @@ function AddOptionRow({ kind, orgSlug }: { kind: EnumKind; orgSlug: string }) {
           spellCheck={false}
           placeholder="value_slug"
           className={cn(
-            "h-7 w-48 rounded-md border bg-surface px-2 font-mono text-[12px] text-muted transition-[border-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/20",
+            "h-7 w-48 max-w-full rounded-md border bg-surface px-2 font-mono text-[12px] text-muted transition-[border-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/20",
             effectiveValue.length > 0 && !valueValid
               ? "border-danger focus-visible:border-danger"
               : "border-border-strong/60 focus-visible:border-primary",

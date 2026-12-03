@@ -19,12 +19,12 @@ export function TopBar({ memberships }: { memberships: ReadonlyArray<UserMembers
         <div className="lg:hidden">
           <MobileNav memberships={memberships} />
         </div>
-        <span className="text-sm font-semibold tracking-tight text-foreground">{section}</span>
+        <span className="min-w-0 truncate text-sm font-semibold tracking-tight text-foreground">{section}</span>
         <button
           type="button"
           onClick={openCommandPalette}
           aria-label="Hledat"
-          className="ml-auto inline-flex size-9 cursor-pointer items-center justify-center rounded-full text-muted transition-colors duration-150 hover:bg-surface-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+          className="ml-auto inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted transition-colors duration-150 hover:bg-surface-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
         >
           <Search className="size-5" strokeWidth={2.25} />
         </button>

@@ -18,7 +18,7 @@ export function Markdown({
   urlTransform?: (url: string) => string
 }) {
   return (
-    <div className={cn("flex flex-col gap-2 text-[13px] leading-relaxed text-foreground", className)}>
+    <div className={cn("flex min-w-0 flex-col gap-2 text-[13px] leading-relaxed text-foreground", className)}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         urlTransform={urlTransform ?? defaultUrlTransform}
@@ -44,20 +44,24 @@ export function Markdown({
           li: ({ children }) => <li className="[&>p]:inline">{children}</li>,
           code: ({ children, className: codeClassName }) =>
             codeClassName !== undefined ? (
-              <code className="block overflow-x-auto rounded-lg bg-surface-2 px-3 py-2 font-mono text-xs">
+              <code className="block font-mono text-xs">
                 {children}
               </code>
             ) : (
               <code className="rounded bg-surface-2 px-1 py-0.5 font-mono text-xs">{children}</code>
             ),
-          pre: ({ children }) => <pre className="my-1">{children}</pre>,
+          pre: ({ children }) => (
+            <pre className="my-1 max-w-full overflow-x-auto rounded-lg bg-surface-2 px-3 py-2 [&>code]:bg-transparent [&>code]:p-0">
+              {children}
+            </pre>
+          ),
           blockquote: ({ children }) => (
             <blockquote className="border-l-2 border-border-strong/50 pl-3 text-muted">
               {children}
             </blockquote>
           ),
           table: ({ children }) => (
-            <div className="overflow-x-auto">
+            <div className="max-w-full overflow-x-auto">
               <table className="w-full border-collapse text-left text-[13px]">{children}</table>
             </div>
           ),

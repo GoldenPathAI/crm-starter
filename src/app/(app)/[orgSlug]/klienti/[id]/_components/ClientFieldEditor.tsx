@@ -150,7 +150,7 @@ export function ClientFieldEditor({
         <span
           ref={textRef}
           className={cn(
-            "whitespace-pre-wrap break-words",
+            "min-w-0 whitespace-pre-wrap break-words",
             clamped && "line-clamp-4",
             isEmpty && "text-muted-soft",
           )}

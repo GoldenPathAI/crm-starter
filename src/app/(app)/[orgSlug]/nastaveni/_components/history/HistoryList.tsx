@@ -28,7 +28,7 @@ const OPERATION_TONE: Readonly<Record<HistoryBatchView["entries"][number]["opera
 export function HistoryList({ orgSlug, batches, filterValue, filterOptions }: HistoryListProps) {
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-[13px] text-muted">Posledních 50 změn v tomto pracovním prostoru</p>
         <HistoryFilter orgSlug={orgSlug} value={filterValue} options={filterOptions} />
       </div>
@@ -77,7 +77,7 @@ function HistoryBatchCard({ orgSlug, batch }: { orgSlug: string; batch: HistoryB
   return (
     <div className="rounded-2xl border border-hairline bg-surface shadow-soft">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline px-5 py-3">
-        <div className="flex flex-wrap items-center gap-2 text-[13px]">
+        <div className="flex min-w-0 flex-wrap items-center gap-2 text-[13px]">
           <span className="font-medium text-foreground">{batch.actorLabel}</span>
           <span className="inline-flex items-center rounded-full bg-surface-2 px-2 py-0.5 text-[12px] font-medium text-muted">
             {batch.sourceLabel}
@@ -101,12 +101,12 @@ function HistoryBatchCard({ orgSlug, batch }: { orgSlug: string; batch: HistoryB
       <ul className="flex flex-col divide-y divide-hairline">
         {batch.entries.map((entry) => (
           <li key={entry.id} className="flex flex-wrap items-baseline gap-x-2 gap-y-1 px-5 py-2.5">
-            <span className={cn("text-[13px] font-medium", OPERATION_TONE[entry.operation])}>
+            <span className={cn("min-w-0 max-w-full text-[13px] font-medium", OPERATION_TONE[entry.operation])}>
               {entry.entity} {entry.verb}
             </span>
-            <span className="text-[13px] text-foreground">{entry.name}</span>
+            <span className="min-w-0 max-w-full text-[13px] text-foreground">{entry.name}</span>
             {entry.changes.length > 0 ? (
-              <span className="text-[12px] text-muted-soft">{entry.changes}</span>
+              <span className="min-w-0 max-w-full text-[12px] text-muted-soft">{entry.changes}</span>
             ) : null}
           </li>
         ))}

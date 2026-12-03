@@ -787,7 +787,7 @@ function StageColumn({
   const showEndHint = dropHint?.stage === column.stage && dropHint.index >= column.deals.length
 
   return (
-    <section ref={dropRef} className="flex min-w-[216px] flex-1 flex-col">
+    <section ref={dropRef} className="flex min-w-[240px] flex-1 flex-col">
       <header
         className={cn(
           "flex items-center gap-2 rounded-t-2xl border border-b-0 border-hairline px-3.5 py-2.5",
@@ -795,7 +795,9 @@ function StageColumn({
         )}
       >
         <span aria-hidden className={cn("size-2 shrink-0 rounded-full", dotClass)} />
-        <span className={cn("text-[13px] font-semibold", accent.label)}>{column.label}</span>
+        <span className={cn("min-w-0 truncate text-[13px] font-semibold", accent.label)}>
+          {column.label}
+        </span>
         <span
           className={cn(
             "rounded-full px-1.5 py-0.5 text-[11px] font-semibold tabular-nums",
@@ -804,8 +806,11 @@ function StageColumn({
         >
           {column.count}
         </span>
-        <span className="ml-auto text-[12px] font-medium tabular-nums text-muted">
-          {formatCzk(column.sumCzk)}
+        <span
+          title={formatCzk(column.sumCzk)}
+          className="ml-auto shrink-0 whitespace-nowrap text-[12px] font-medium tabular-nums text-muted"
+        >
+          {formatCzkCompact(column.sumCzk)}
         </span>
         {onCollapse !== undefined ? (
           <button
@@ -995,7 +1000,7 @@ function DealCardView({
           href={orgHref(orgSlug, `/klienti/${deal.clientId}`)}
           draggable={false}
           onClick={(event) => event.stopPropagation()}
-          className="text-[13px] font-semibold leading-tight text-foreground transition-colors hover:text-primary"
+          className="min-w-0 text-[13px] font-semibold leading-tight text-foreground transition-colors hover:text-primary"
         >
           {deal.clientName}
         </Link>
@@ -1049,12 +1054,12 @@ function DealCardView({
           event.stopPropagation()
           onOpen()
         }}
-        className="mt-1 block text-left text-[12px] leading-snug text-muted transition-colors hover:text-foreground"
+        className="mt-1 block w-full text-left text-[12px] leading-snug text-muted transition-colors hover:text-foreground"
       >
         {deal.title}
       </button>
 
-      <div className="mt-2.5 flex items-baseline justify-between gap-2">
+      <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-x-2">
         <span className="text-[15px] font-semibold tabular-nums tracking-tight text-foreground">
           {formatCzk(deal.valueCzk)}
         </span>
@@ -1079,7 +1084,7 @@ function DealCardView({
       ) : null}
 
       {stageOpen ? (
-        <div className="mt-2.5 flex items-center justify-between gap-2">
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
           <span
             className={cn(
               "text-[11px] tabular-nums",

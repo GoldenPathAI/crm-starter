@@ -166,6 +166,8 @@
     background-color: var(--color-bg);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    /* Last resort for unbroken strings (URLs, e-mails, long names) in prose. */
+    overflow-wrap: break-word;
   }
 
   h1, h2, h3, h4 {

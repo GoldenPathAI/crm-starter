@@ -681,15 +681,15 @@ function TopBar({
 
   return (
     <div className="flex items-center justify-between gap-3 pr-8">
-      <nav className="flex min-w-0 flex-wrap items-center gap-1 text-xs text-muted">
+      <nav className="flex min-w-0 items-center gap-1 text-xs text-muted">
         {parent !== null ? (
           <>
-            <span className="text-muted-soft">Podúkol</span>
+            <span className="shrink-0 text-muted-soft">Podúkol</span>
             <ChevronRight className="size-3 shrink-0 text-muted-soft" />
             <button
               type="button"
               onClick={() => openTask(parent.id)}
-              className="cursor-pointer truncate text-muted transition-colors hover:text-foreground"
+              className="min-w-0 cursor-pointer truncate text-muted transition-colors hover:text-foreground"
             >
               {parent.title}
             </button>
@@ -700,7 +700,7 @@ function TopBar({
               <Link
                 href={orgHref(orgSlug, `/klienti/${clientId}`)}
                 onClick={onClose}
-                className="truncate transition-colors hover:text-foreground"
+                className="min-w-0 truncate transition-colors hover:text-foreground"
               >
                 {clientName}
               </Link>
@@ -713,7 +713,7 @@ function TopBar({
                 <Link
                   href={orgHref(orgSlug, `/projekty/${projectId}`)}
                   onClick={onClose}
-                  className="truncate transition-colors hover:text-foreground"
+                  className="min-w-0 truncate transition-colors hover:text-foreground"
                 >
                   {projectName}
                 </Link>
@@ -774,7 +774,7 @@ function TitleInput({
         autoFocus={autoFocus}
         autoComplete="off"
         aria-invalid={invalid || undefined}
-        className="w-full bg-transparent font-display text-2xl font-semibold tracking-tight text-foreground outline-none placeholder:text-muted-soft aria-[invalid=true]:placeholder:text-danger/70"
+        className="w-full truncate bg-transparent font-display text-[22px] font-semibold tracking-tight text-foreground outline-none placeholder:text-muted-soft aria-[invalid=true]:placeholder:text-danger/70"
       />
       {invalid ? <p className="text-xs font-medium text-danger">{error}</p> : null}
     </div>
@@ -796,7 +796,7 @@ function RecurrenceRow({
 
   return (
     <div className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2">
-      <div className="grid grid-cols-[96px_1fr] items-center gap-2">
+      <div className="grid grid-cols-[96px_minmax(0,1fr)] items-center gap-2">
         <span className="text-[13px] text-muted-soft">Opakování</span>
         <div className="min-w-0">
           <Popover open={open} onOpenChange={setOpen}>

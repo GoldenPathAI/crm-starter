@@ -117,7 +117,7 @@ export function BoardSkeleton({ columns = 5, cards = 3 }: { columns?: number; ca
   return (
     <div aria-hidden className="flex items-stretch gap-4 overflow-hidden pb-2">
       {Array.from({ length: columns }, (_, columnIndex) => (
-        <div key={columnIndex} className="flex min-w-[216px] flex-1 flex-col gap-3">
+        <div key={columnIndex} className="flex min-w-[240px] flex-1 flex-col gap-3">
           <div className="flex items-center gap-2 px-1">
             <Skeleton className="size-2 rounded-full" />
             <Skeleton className="h-4 w-24" />

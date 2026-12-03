@@ -156,7 +156,7 @@ function PropertyRow({
   return (
     <div
       className={cn(
-        "grid grid-cols-[96px_1fr] gap-2",
+        "grid grid-cols-[96px_minmax(0,1fr)] gap-2",
         align === "center" ? "items-center" : "items-start",
         className,
       )}
@@ -385,14 +385,15 @@ function LabelsField({ labels, onChange }: LabelsFieldProps) {
       {labels.map((label) => (
         <span
           key={label}
-          className="inline-flex items-center gap-1 rounded-full bg-surface-3/60 py-0.5 pl-2.5 pr-1 text-xs font-medium text-muted"
+          title={label}
+          className="inline-flex max-w-full items-center gap-1 rounded-full bg-surface-3/60 py-0.5 pl-2.5 pr-1 text-xs font-medium text-muted"
         >
-          {label}
+          <span className="min-w-0 truncate">{label}</span>
           <button
             type="button"
             onClick={() => onChange(labels.filter((entry) => entry !== label))}
             aria-label={`Odebrat štítek ${label}`}
-            className="flex size-4 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-hairline hover:text-foreground"
+            className="flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-hairline hover:text-foreground"
           >
             <X className="size-3" />
           </button>

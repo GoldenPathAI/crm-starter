@@ -310,8 +310,8 @@ export function TicketBoard({
             return (
               <section key={status} className="flex w-72 shrink-0 flex-col gap-3">
                 <header className="flex items-center gap-2 px-1">
-                  <span aria-hidden className={cn("size-[7px] rounded-full", style.dot)} />
-                  <span className="text-[13px] font-semibold text-foreground">{style.label}</span>
+                  <span aria-hidden className={cn("size-[7px] shrink-0 rounded-full", style.dot)} />
+                  <span className="min-w-0 truncate text-[13px] font-semibold text-foreground">{style.label}</span>
                   <span className="rounded-full bg-surface-3/70 px-2 py-0.5 text-[11px] font-medium tabular-nums text-muted">
                     {columnTickets.length}
                   </span>
@@ -471,7 +471,7 @@ function TicketCard({
       )}
     >
       <div className="flex items-start justify-between gap-2">
-        <p className="text-[13px] font-medium leading-snug text-foreground">{ticket.title}</p>
+        <p className="min-w-0 text-[13px] font-medium leading-snug text-foreground">{ticket.title}</p>
         <StatusMenu
           current={ticket.status}
           statusOptions={statusOptions}

@@ -217,7 +217,11 @@ export function PipelineList({
     {
       id: "title",
       header: "Deal",
-      cell: (deal) => <span className="text-[13px] font-semibold text-foreground">{deal.title}</span>,
+      cell: (deal) => (
+        <span title={deal.title} className="block max-w-[320px] truncate text-[13px] font-semibold text-foreground">
+          {deal.title}
+        </span>
+      ),
     },
     {
       id: "client",
@@ -227,7 +231,8 @@ export function PipelineList({
         <Link
           href={orgHref(orgSlug, `/klienti/${deal.clientId}`)}
           onClick={(event) => event.stopPropagation()}
-          className="whitespace-nowrap text-[13px] text-muted transition-colors hover:text-primary"
+          title={deal.clientName}
+          className="block max-w-[220px] truncate text-[13px] text-muted transition-colors hover:text-primary"
         >
           {deal.clientName}
         </Link>

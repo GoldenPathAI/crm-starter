@@ -53,9 +53,9 @@ export function StatCard({
   emphasize = false,
 }: StatCardProps) {
   return (
-    <div className="h-full rounded-2xl border border-hairline bg-surface px-5 py-4 shadow-soft">
+    <div className="@container h-full min-w-0 rounded-2xl border border-hairline bg-surface px-5 py-4 shadow-soft">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[13px] font-medium text-muted">{label}</span>
+        <span className="min-w-0 text-[13px] font-medium text-muted">{label}</span>
         {Icon ? (
           <span
             className={cn(
@@ -69,7 +69,7 @@ export function StatCard({
       </div>
       <div
         className={cn(
-          "mt-1 text-[32px] font-semibold leading-none tabular-nums tracking-tight",
+          "mt-1 text-[17px] font-semibold leading-none tabular-nums tracking-tight @[175px]:text-[20px] @[240px]:text-[28px] @[280px]:text-[32px]",
           emphasize ? valueClasses[hue] : "text-foreground",
         )}
       >

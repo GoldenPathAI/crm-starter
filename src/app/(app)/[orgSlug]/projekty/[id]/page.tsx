@@ -73,27 +73,27 @@ export default async function ProjectDetailPage({
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-4">
-        <nav className="flex items-center gap-1 text-xs text-muted">
-          <Link href={orgHref(ctx.org.slug, "/projekty")} className="transition-colors hover:text-foreground">
+        <nav className="flex min-w-0 items-center gap-1 text-xs text-muted">
+          <Link href={orgHref(ctx.org.slug, "/projekty")} className="shrink-0 transition-colors hover:text-foreground">
             Projekty
           </Link>
-          <ChevronRight className="size-3 text-muted-soft" />
-          <span className="text-muted-soft">{project.name}</span>
+          <ChevronRight className="size-3 shrink-0 text-muted-soft" />
+          <span className="min-w-0 truncate text-muted-soft">{project.name}</span>
         </nav>
 
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="min-w-0">
-            <h1 className="font-display text-[28px] font-semibold tracking-tight text-foreground">
+          <div className="min-w-0 max-w-full">
+            <h1 className="font-display text-[22px] sm:text-[28px] font-semibold tracking-tight text-foreground">
               {project.name}
             </h1>
             <Link
               href={orgHref(ctx.org.slug, `/klienti/${client.id}`)}
-              className="mt-1 inline-block text-[15px] text-muted transition-colors hover:text-primary"
+              className="mt-1 block text-[15px] text-muted transition-colors hover:text-primary"
             >
               {client.name}
             </Link>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex max-w-full flex-wrap items-center gap-3">
             {canComplete ? (
               <CompleteProjectButton projectId={project.id} doneStatus={projectDoneValue} />
             ) : null}
@@ -132,7 +132,7 @@ export default async function ProjectDetailPage({
             </span>
           </MetaItem>
           <MetaItem label="Hotové úkoly">
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
               <span className="tabular-nums">
                 {done}/{total}
               </span>
@@ -170,7 +170,7 @@ export default async function ProjectDetailPage({
 
 function MetaItem({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex min-w-0 flex-col gap-1">
       <span className="text-[11px] font-medium uppercase tracking-wide text-muted-soft">
         {label}
       </span>

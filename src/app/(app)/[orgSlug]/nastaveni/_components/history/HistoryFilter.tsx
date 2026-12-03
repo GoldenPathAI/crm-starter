@@ -35,14 +35,14 @@ export function HistoryFilter({ orgSlug, value, options }: HistoryFilterProps) {
   }
 
   return (
-    <div className="flex items-center gap-2">
-      <span className="text-[13px] text-muted">Typ záznamu</span>
+    <div className="flex min-w-0 max-w-full items-center gap-2">
+      <span className="shrink-0 text-[13px] text-muted">Typ záznamu</span>
       <Select
         value={value === "" ? ALL_VALUE : value}
         onValueChange={change}
         options={[{ value: ALL_VALUE, label: "Vše" }, ...options]}
         disabled={isPending}
-        className="h-9 w-56 rounded-lg text-sm"
+        className="h-9 w-56 min-w-0 rounded-lg text-sm"
       />
     </div>
   )

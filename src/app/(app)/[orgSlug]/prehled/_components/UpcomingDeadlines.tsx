@@ -77,7 +77,7 @@ export function UpcomingDeadlines({ orgSlug, deadlines }: UpcomingDeadlinesProps
                     </Link>
                     <Link
                       href={orgHref(orgSlug, `/klienti/${deadline.clientId}`)}
-                      className="text-xs text-muted transition-colors hover:text-foreground"
+                      className="block truncate text-xs text-muted transition-colors hover:text-foreground"
                     >
                       {deadline.clientName}
                     </Link>

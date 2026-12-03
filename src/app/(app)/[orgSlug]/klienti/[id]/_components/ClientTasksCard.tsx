@@ -85,7 +85,7 @@ export function ClientTasksCard({ clientId, tasks, today, priorityView }: Client
                   <Checkbox checked={false} onCheckedChange={() => complete(task.id)} />
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                  <span className="text-sm font-medium leading-snug text-foreground transition-colors group-hover:text-primary">
+                  <span className="max-w-full text-sm font-medium leading-snug text-foreground transition-colors group-hover:text-primary">
                     {task.title}
                   </span>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1">

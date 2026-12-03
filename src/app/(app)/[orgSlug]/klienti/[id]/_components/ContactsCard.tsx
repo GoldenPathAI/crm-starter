@@ -121,9 +121,9 @@ function PersonRow({
 
   return (
     <div className="flex items-start justify-between gap-3 border-b border-hairline pb-4 last:border-0 last:pb-0">
-      <div className="flex min-w-0 flex-col gap-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[15px] font-medium text-foreground">{person.name}</span>
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <span className="min-w-0 max-w-full text-[15px] font-medium text-foreground">{person.name}</span>
           {person.isPrimary ? (
             <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[11px] font-medium text-primary">
               Primární kontakt
@@ -131,14 +131,14 @@ function PersonRow({
           ) : null}
         </div>
         {person.role !== undefined ? (
-          <span className="text-[13px] text-muted">{person.role}</span>
+          <span className="min-w-0 max-w-full text-[13px] text-muted">{person.role}</span>
         ) : null}
         <div className="mt-0.5 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px]">
           {person.email !== undefined ? (
-            <span className="inline-flex items-center gap-1">
+            <span className="inline-flex min-w-0 max-w-full items-center gap-1">
               <a
                 href={`mailto:${person.email}`}
-                className="text-primary transition-colors hover:text-primary-hover"
+                className="truncate text-primary transition-colors hover:text-primary-hover"
               >
                 {person.email}
               </a>
@@ -146,7 +146,7 @@ function PersonRow({
             </span>
           ) : null}
           {person.phone !== undefined ? (
-            <span className="inline-flex items-center gap-1">
+            <span className="inline-flex min-w-0 max-w-full items-center gap-1">
               <a
                 href={`tel:${person.phone.replace(/\s/g, "")}`}
                 className="tabular-nums text-muted transition-colors hover:text-foreground"

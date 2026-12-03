@@ -308,7 +308,7 @@ export function DealDetail({
         </div>
       </div>
 
-      <DealTitleInput key={deal.id} value={deal.title} onCommit={saveTitle} />
+      <DealTitleInput key={`title-${deal.id}`} value={deal.title} onCommit={saveTitle} />
 
       <div className="grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2">
         <PropertyRow label="Fáze">
@@ -460,7 +460,7 @@ export function DealDetail({
 
       <div className="h-px bg-border" />
 
-      <HistorySection key={deal.id} load={() => listDealHistoryAction(orgSlug, deal.id)} />
+      <HistorySection key={`history-${deal.id}`} load={() => listDealHistoryAction(orgSlug, deal.id)} />
     </>
   )
 }
@@ -500,7 +500,7 @@ function DealTitleInput({ value, onCommit }: { value: string; onCommit: (value: 
       onKeyDown={handleKeyDown}
       placeholder="Název dealu"
       autoComplete="off"
-      className="w-full bg-transparent font-display text-2xl font-semibold tracking-tight text-foreground outline-none placeholder:text-muted-soft"
+      className="w-full truncate bg-transparent font-display text-[22px] font-semibold tracking-tight text-foreground outline-none placeholder:text-muted-soft"
     />
   )
 }
@@ -520,23 +520,23 @@ function StageControl({
   const activeStyle = badgeStyleFor(current, styleMap(stageOptions))
 
   return (
-    <div className="flex min-w-0 items-center gap-2">
+    <div className="flex min-w-0 flex-wrap items-center gap-x-2">
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <button
             type="button"
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1 transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+            className="inline-flex min-w-0 max-w-full cursor-pointer items-center gap-1.5 rounded-lg px-2 py-1 transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
           >
             <span
               className={cn(
-                "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium",
+                "inline-flex min-w-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium",
                 activeStyle.badge,
               )}
             >
               <span aria-hidden className={cn("size-1.5 shrink-0 rounded-full", activeStyle.dot)} />
-              {activeStyle.label}
+              <span className="truncate">{activeStyle.label}</span>
             </span>
-            <ChevronDown className="size-3.5 text-muted-soft" />
+            <ChevronDown className="size-3.5 shrink-0 text-muted-soft" />
           </button>
         </PopoverTrigger>
         <PopoverContent align="start" className="w-auto p-1">
@@ -770,7 +770,7 @@ function PropertyRow({
   children: ReactNode
 }) {
   return (
-    <div className={cn("grid grid-cols-[110px_1fr] items-center gap-2", className)}>
+    <div className={cn("grid grid-cols-[110px_minmax(0,1fr)] items-center gap-2", className)}>
       <span className="text-[13px] text-muted-soft">{label}</span>
       <div className="min-w-0">{children}</div>
     </div>

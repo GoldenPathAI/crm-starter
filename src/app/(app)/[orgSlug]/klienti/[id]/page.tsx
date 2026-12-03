@@ -71,22 +71,22 @@ export default async function KlientDetailPage({ params, searchParams }: KlientD
 
   return (
     <div className="flex flex-col gap-6">
-      <nav className="flex items-center gap-1 text-xs text-muted">
+      <nav className="flex min-w-0 items-center gap-1 text-xs text-muted">
         <Link
           href={orgHref(ctx.org.slug, "/klienti")}
-          className="transition-colors hover:text-foreground"
+          className="shrink-0 transition-colors hover:text-foreground"
         >
           Klienti
         </Link>
-        <ChevronRight className="size-3 text-muted-soft" />
-        <span className="text-foreground">{client.name}</span>
+        <ChevronRight className="size-3 shrink-0 text-muted-soft" />
+        <span className="min-w-0 truncate text-foreground">{client.name}</span>
       </nav>
 
       <Card>
         <CardContent className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex min-w-0 flex-col gap-3">
-            <div className="flex items-center gap-2">
-              <h1 className="text-[28px] font-semibold leading-tight tracking-tight text-foreground">
+            <div className="flex items-start gap-2">
+              <h1 className="min-w-0 text-[22px] sm:text-[28px] font-semibold leading-tight tracking-tight text-foreground">
                 {client.name}
               </h1>
               <ClientPinButton
@@ -119,7 +119,8 @@ export default async function KlientDetailPage({ params, searchParams }: KlientD
                 {client.labels.map((label) => (
                   <span
                     key={label}
-                    className="inline-flex items-center rounded-full bg-surface-3/60 px-2.5 py-0.5 text-[11px] font-medium text-muted"
+                    title={label}
+                    className="max-w-full truncate rounded-full bg-surface-3/60 px-2.5 py-0.5 text-[11px] font-medium text-muted"
                   >
                     {label}
                   </span>
